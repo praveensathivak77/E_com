@@ -10,10 +10,10 @@ const cards = [
 
 export default function AdminPage() {
   return (
-    <main className="min-h-screen px-5 pb-20 pt-28 lg:px-8">
+    <main className="min-h-[100svh] px-4 pb-16 pt-24 sm:px-5 sm:pb-20 sm:pt-28 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <p className="text-sm uppercase tracking-[.34em] text-champagne">Admin command center</p>
-        <h1 className="mt-4 max-w-3xl font-display text-5xl leading-tight md:text-7xl">Premium control room for merchandise launches.</h1>
+        <h1 className="mt-4 max-w-3xl font-display text-[clamp(2.8rem,9vw,4.5rem)] leading-tight">Premium control room for merchandise launches.</h1>
         <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {cards.map(({ icon: Icon, title, value, text }) => (
             <div className="glass rounded-lg p-5" key={title}>

@@ -89,11 +89,11 @@ export function LogoMockup({ product }: { product: Product }) {
   }
 
   return (
-    <section className="mx-auto max-w-7xl px-5 pb-24 lg:px-8">
-      <div className="glass grid gap-8 rounded-lg p-6 lg:grid-cols-[.9fr_1.1fr] lg:p-10">
+    <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-5 sm:pb-24 lg:px-8">
+      <div className="glass grid gap-8 rounded-lg p-4 sm:p-6 lg:grid-cols-[.9fr_1.1fr] lg:p-10">
         <div>
           <p className="text-sm uppercase tracking-[.34em] text-champagne">Live logo mockup</p>
-          <h2 className="mt-4 font-display text-5xl">Place your logo on the product.</h2>
+          <h2 className="mt-4 font-display text-[clamp(2.5rem,8vw,3.5rem)] leading-tight">Place your logo on the product.</h2>
           <p className="mt-5 max-w-xl text-white/62">
             Choose a recommended branding zone for {product.name}. The preview shows where the logo will sit on the actual product image.
           </p>
@@ -102,7 +102,7 @@ export function LogoMockup({ product }: { product: Product }) {
           <input
             value={logo}
             onChange={(event) => setLogo(event.target.value.slice(0, 24))}
-            className="mt-3 w-full rounded-md border border-white/10 bg-black/30 px-4 py-4 text-white outline-none focus:border-champagne"
+            className="mt-3 min-h-12 w-full rounded-md border border-white/10 bg-black/30 px-4 py-4 text-white outline-none focus:border-champagne"
           />
 
           <div className="mt-6">
@@ -153,7 +153,7 @@ export function LogoMockup({ product }: { product: Product }) {
             onPointerMove={dragLogo}
             onPointerUp={stopDrag}
             onPointerCancel={stopDrag}
-            className={`relative min-h-[520px] touch-none overflow-hidden rounded-lg bg-carbon ${dragging ? "cursor-grabbing" : "cursor-crosshair"}`}
+            className={`relative min-h-[clamp(360px,64svh,520px)] touch-none overflow-hidden rounded-lg bg-carbon ${dragging ? "cursor-grabbing" : "cursor-crosshair"}`}
           >
             <Image
               src={product.image}
@@ -181,7 +181,7 @@ export function LogoMockup({ product }: { product: Product }) {
               {placement.label}
             </div>
             <div className="pointer-events-none absolute bottom-5 left-5 rounded-md border border-white/10 bg-black/50 px-3 py-2 text-xs text-white/70 backdrop-blur-md">
-              X {Math.round(placement.x)}% · Y {Math.round(placement.y)}%
+              X {Math.round(placement.x)}% / Y {Math.round(placement.y)}%
             </div>
           </div>
         </div>

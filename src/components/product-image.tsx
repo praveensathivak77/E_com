@@ -9,7 +9,7 @@ type ProductImageProps = {
 
 export function ProductImage({ product, className = "", priority = false }: ProductImageProps) {
   return (
-    <div className={`product-photo relative overflow-hidden rounded-lg ${className}`}>
+    <div className={`product-photo relative min-w-0 overflow-hidden rounded-lg ${className}`}>
       <Image
         src={product.image}
         alt={product.imageAlt}

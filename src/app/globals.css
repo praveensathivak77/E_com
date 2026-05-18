@@ -12,13 +12,46 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: auto; background: var(--bg); }
+html {
+  scroll-behavior: auto;
+  background: var(--bg);
+  width: 100%;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 html:focus-within { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: linear-gradient(180deg, #050608 0%, #0a0c11 50%, #050608 100%);
   color: #eef1f7;
   overflow-x: hidden;
+  min-width: 320px;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  touch-action: manipulation;
+}
+
+button,
+a {
+  min-height: 44px;
+}
+
+input,
+textarea,
+select {
+  font-size: 16px;
 }
 
 ::selection { background: rgba(255,61,31,.5); color: white; }
@@ -28,7 +61,14 @@ body {
   border: 1px solid rgba(255,255,255,.12);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 18px 56px rgba(0,0,0,.22);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   position: relative;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(18, 21, 29, .92);
+  }
 }
 
 .glass::before {
@@ -59,6 +99,7 @@ body {
     linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
   background-size: 96px 96px;
   mask-image: radial-gradient(circle at 50% 30%, black, transparent 74%);
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, black, transparent 74%);
 }
 
 .noise-layer {
@@ -161,6 +202,8 @@ body {
   transform-style: preserve-3d;
   box-shadow: 0 14px 46px rgba(0,0,0,.18);
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .product-card::before,
@@ -234,7 +277,21 @@ body {
   to { transform: translate3d(-2rem, 1rem, 0) scale(1.08); opacity: .85; }
 }
 
+@keyframes menuEnter {
+  from { transform: translate3d(1rem, 0, 0); opacity: 0; }
+  to { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+.mobile-menu {
+  animation: menuEnter .18s ease-out;
+  overscroll-behavior: contain;
+}
+
 .text-balance { text-wrap: balance; }
+
+@supports not (text-wrap: balance) {
+  .text-balance { text-wrap: normal; }
+}
 
 .scrollbar-none::-webkit-scrollbar { display: none; }
 .scrollbar-none { scrollbar-width: none; }
@@ -249,21 +306,94 @@ body {
 }
 
 @media (max-width: 768px) {
+  html {
+    overflow-x: hidden;
+  }
+
+  body {
+    background: linear-gradient(180deg, #050608 0%, #090b10 55%, #050608 100%);
+  }
+
+  .glass {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
   .light-orb {
-    filter: blur(24px);
-    opacity: .09;
+    display: none;
   }
 
   .neural-grid,
   .noise-layer {
-    opacity: .04;
+    opacity: .025;
+  }
+
+  .ambient-mesh {
+    animation: none;
+    background:
+      radial-gradient(circle at 82% 8%, rgba(255, 61, 31, .11), transparent 18rem),
+      linear-gradient(180deg, rgba(5,6,8,.1), transparent);
+  }
+
+  .hero-spotlight {
+    display: none;
   }
 
   [data-reveal] {
     transform: translate3d(0, 10px, 0);
+    transition-duration: .36s;
   }
 
   .product-card {
     transform: translateZ(0) !important;
+    box-shadow: 0 12px 34px rgba(0,0,0,.2);
+    will-change: auto;
+  }
+
+  .product-card::before {
+    display: none;
+  }
+
+  .magnetic::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .glass::before {
+    display: none;
+  }
+
+  .product-photo img {
+    transform: translateZ(0);
+  }
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .ambient-mesh,
+  .neural-grid,
+  .noise-layer {
+    opacity: .02;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .magnetic:hover,
+  .product-card:hover {
+    transform: translateZ(0);
+    box-shadow: 0 12px 34px rgba(0,0,0,.2);
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+}
+
+@media (min-width: 1536px) {
+  .ambient-mesh {
+    background:
+      radial-gradient(circle at 18% 16%, rgba(255, 61, 31, .14), transparent 34rem),
+      radial-gradient(circle at 84% 12%, rgba(231, 201, 135, .10), transparent 34rem),
+      radial-gradient(circle at 70% 76%, rgba(66, 216, 255, .06), transparent 34rem);
   }
 }

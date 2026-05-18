@@ -5,14 +5,14 @@ import { site } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-black/40 px-5 py-12 lg:px-8">
+    <footer className="relative z-10 border-t border-white/10 bg-black/40 px-4 pb-[max(3rem,env(safe-area-inset-bottom))] pt-12 sm:px-5 lg:px-8">
       <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-[1.2fr_.8fr_.8fr]">
         <div>
           <h2 className="font-display text-3xl">Scattergates</h2>
           <p className="mt-4 max-w-md text-white/62">Premium corporate gifting, custom merchandise, sports-inspired launch kits, and brand experiences.</p>
-          <div className="mt-6 flex flex-wrap gap-3 text-sm text-white/70">
-            <a href={`mailto:${site.email}`} className="flex items-center gap-2 rounded-sm py-1 transition hover:text-champagne"><Mail size={16} /> {site.email}</a>
-            <a href={`tel:${site.phone}`} className="flex items-center gap-2 rounded-sm py-1 transition hover:text-champagne"><Phone size={16} /> {site.phone}</a>
+          <div className="mt-6 flex flex-col gap-3 text-sm text-white/70 sm:flex-row sm:flex-wrap">
+            <a href={`mailto:${site.email}`} className="flex min-w-0 items-center gap-2 rounded-sm py-1 transition hover:text-champagne"><Mail size={16} className="shrink-0" /> <span className="break-all">{site.email}</span></a>
+            <a href={`tel:${site.phone}`} className="flex items-center gap-2 rounded-sm py-1 transition hover:text-champagne"><Phone size={16} className="shrink-0" /> {site.phone}</a>
           </div>
         </div>
         <div>
@@ -24,7 +24,7 @@ export function Footer() {
         <div>
           <h3 className="font-semibold">Launch a kit</h3>
           <p className="mt-4 text-sm leading-6 text-white/60">Send a brief and get gifting suggestions, mockups, and a quote path.</p>
-          <a href={`https://wa.me/${site.whatsapp}`} className="magnetic mt-5 inline-flex items-center gap-2 rounded-md bg-white px-4 py-3 text-sm font-semibold text-carbon">
+          <a href={`https://wa.me/${site.whatsapp}`} className="magnetic mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-white px-4 py-3 text-sm font-semibold text-carbon sm:w-fit">
             <Send size={16} /> WhatsApp Scattergates
           </a>
         </div>

@@ -42,14 +42,14 @@ export function AiConcierge() {
   }
 
   return (
-    <section id="assistant" className="px-5 py-20 lg:px-8">
+    <section id="assistant" className="px-4 py-16 sm:px-5 sm:py-20 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-8 lg:grid-cols-[.95fr_1.05fr]">
           <div data-reveal>
             <div className="inline-flex items-center gap-2 rounded-full border border-champagne/25 bg-champagne/10 px-3 py-2 text-xs uppercase tracking-[.26em] text-champagne">
               <BrainCircuit size={15} /> gifting concierge
             </div>
-            <h2 className="mt-5 font-display text-5xl leading-tight md:text-7xl">Ask for a kit. Get a product mix instantly.</h2>
+            <h2 className="mt-5 font-display text-[clamp(2.7rem,8vw,4.5rem)] leading-tight">Ask for a kit. Get a product mix instantly.</h2>
             <p className="mt-5 max-w-xl text-white/64">
               This concierge matches event type, audience, budget intent, and product categories to recommend a premium Scattergates gifting set.
             </p>
@@ -59,7 +59,7 @@ export function AiConcierge() {
                   type="button"
                   key={prompt}
                   onClick={() => choosePrompt(prompt)}
-                  className="magnetic rounded-md border border-white/10 bg-white/[.04] px-4 py-3 text-left text-sm text-white/72 transition hover:border-champagne/40 hover:text-white"
+                  className="magnetic min-h-12 rounded-md border border-white/10 bg-white/[.04] px-4 py-3 text-left text-sm text-white/72 transition hover:border-champagne/40 hover:text-white"
                 >
                   {prompt}
                 </button>
@@ -76,7 +76,7 @@ export function AiConcierge() {
             </div>
           </div>
 
-          <div className="glass rounded-lg p-5" data-reveal>
+          <div className="glass rounded-lg p-4 sm:p-5" data-reveal>
             <div className="grid gap-3 sm:grid-cols-3">
               {[
                 [Building2, "Audience", "Teams, CXOs, events"],
@@ -100,7 +100,7 @@ export function AiConcierge() {
                 >
                   <div>
                     <p className="text-xs uppercase tracking-[.22em] text-champagne">{product.category}</p>
-                    <h3 className="mt-2 text-xl font-semibold">{product.name}</h3>
+                    <h3 className="mt-2 text-lg font-semibold sm:text-xl">{product.name}</h3>
                     <p className="mt-1 text-sm text-white/56">{product.tagline}</p>
                   </div>
                   <ArrowRight className="shrink-0 text-white/36 transition group-hover:translate-x-1 group-hover:text-champagne" size={20} />

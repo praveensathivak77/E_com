@@ -26,11 +26,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
   if (!product) notFound();
 
   return (
-    <main className="min-h-screen overflow-hidden pt-28">
-      <section className="mx-auto grid max-w-7xl gap-10 px-5 pb-20 lg:grid-cols-[1.08fr_.92fr] lg:px-8">
-        <div className="group relative min-h-[420px] overflow-hidden rounded-lg border border-white/10 bg-black/30 p-3 md:min-h-[540px]">
-          <ProductImage product={product} priority className="h-[540px]" />
-          <div className="pointer-events-none absolute bottom-8 left-8 rounded-md border border-white/10 bg-black/45 px-4 py-3 backdrop-blur-md">
+    <main className="min-h-[100svh] overflow-hidden pt-24 sm:pt-28">
+      <section className="mx-auto grid max-w-7xl gap-8 px-4 pb-16 sm:px-5 sm:pb-20 lg:grid-cols-[1.08fr_.92fr] lg:gap-10 lg:px-8">
+        <div className="group relative min-h-[360px] overflow-hidden rounded-lg border border-white/10 bg-black/30 p-2 sm:p-3 md:min-h-[540px]">
+          <ProductImage product={product} priority className="h-[clamp(360px,62svh,540px)]" />
+          <div className="pointer-events-none absolute bottom-5 left-5 right-5 rounded-md border border-white/10 bg-black/45 px-4 py-3 backdrop-blur-md sm:bottom-8 sm:left-8 sm:right-auto">
             <p className="text-sm text-white/65">Logo and finish preview available below</p>
           </div>
         </div>
@@ -41,8 +41,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <div className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-champagne/30 bg-champagne/10 px-3 py-1 text-xs uppercase tracking-[.24em] text-champagne">
             <Gem size={14} /> premium product lab
           </div>
-          <h1 className="font-display text-5xl leading-[1.02] text-white md:text-7xl">{product.name}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-white/70">{product.story}</p>
+          <h1 className="font-display text-[clamp(2.9rem,9vw,4.5rem)] leading-[1.02] text-white">{product.name}</h1>
+          <p className="mt-5 max-w-xl text-base leading-7 text-white/70 sm:mt-6 sm:text-lg sm:leading-8">{product.story}</p>
           <div className="mt-8 grid gap-3 sm:grid-cols-3">
             {product.specs.map((spec) => (
               <div className="glass rounded-lg p-4" key={spec.label}>
@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-6 px-5 pb-24 lg:grid-cols-3 lg:px-8">
+      <section className="mx-auto grid max-w-7xl gap-4 px-4 pb-16 sm:px-5 sm:pb-24 lg:grid-cols-3 lg:gap-6 lg:px-8">
         <div className="glass rounded-lg p-6">
           <BadgeCheck className="text-champagne" />
           <h2 className="mt-5 text-2xl font-semibold">Premium finish</h2>
